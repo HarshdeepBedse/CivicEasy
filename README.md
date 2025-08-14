@@ -1,136 +1,131 @@
-# CivicEase
+CivicEase – Smart City Service Management Platform
 
-A civic service management platform that enables citizens to request services and administrators to manage service requests efficiently.
+CivicEase is a full-stack MERN application designed to streamline civic service management. It enables citizens to raise requests for public services and allows administrators to efficiently track, manage, and resolve them.
 
-## Features
+Key Highlights
 
-- Role-based access control (Admin, Staff, Citizen)
-- Service request management
-- Real-time status updates
-- Staff assignment system
-- Administrative dashboard
-- Secure authentication
+* Role-Based Access: Dedicated dashboards for Admin, Staff, and Citizen roles.
+* End-to-End Service Request Flow: Citizens can create requests, and admins can assign staff for resolution.
+* Real-Time Status Updates: Track requests from submission to completion.
+* Admin Dashboard: Insights on pending, ongoing, and resolved cases.
+* Secure Authentication: Powered by JWT and bcrypt.
+* Modern UI: Built with React and TailwindCSS for responsive and accessible design.
 
-## Prerequisites
+Tech Stack
 
-- Node.js (v14 or higher)
-- MongoDB (v4.4 or higher)
-- npm or yarn
+Frontend: React.js, TailwindCSS
+Backend: Node.js, Express.js
+Database: MongoDB (Mongoose)
+Authentication: JWT & bcrypt
+Security: CORS, Helmet, Rate Limiting, NoSQL Injection Protection
 
-## Installation
+Getting Started
 
-1. Clone the repository:
-```bash
-git clone https://github.com/yourusername/CivicEase.git
+1. Prerequisites
+
+   * Node.js (v14 or later)
+   * MongoDB (local or cloud)
+   * npm or yarn
+
+2. Installation
+
+Clone the repository:
+git clone [https://github.com/yourusername/CivicEase.git](https://github.com/yourusername/CivicEase.git)
 cd CivicEase
-```
 
-2. Install dependencies:
-```bash
-# Install backend dependencies
+Install dependencies:
+
+Backend:
 cd backend
 npm install
 
-# Install frontend dependencies
+Frontend:
 cd ../client
 npm install
-```
 
-3. Set up environment variables:
-```bash
-# In the backend directory
+Configure environment variables:
+In backend directory:
 cp .env.example .env
-# Edit .env with your configuration
-```
+Update .env with your MongoDB URI, JWT secret, etc.
 
-4. Start the development servers:
-```bash
-# Start backend server (from backend directory)
+3. Running the Application
+
+Backend:
+cd backend
 npm run dev
 
-# Start frontend server (from client directory)
+Frontend:
+cd client
 npm start
-```
 
-## Deployment
+Deployment Guide
 
-### Backend Deployment
+Backend:
 
-1. Set up environment variables:
-   - `NODE_ENV`: Set to 'production'
-   - `MONGO_URI`: Your MongoDB connection string
-   - `JWT_SECRET`: A secure random string
-   - `PORT`: The port to run on (default: 5001)
-   - `ALLOWED_ORIGINS`: Comma-separated list of allowed frontend origins
+* Configure environment variables:
+  NODE\_ENV = production
+  MONGO\_URI = your MongoDB connection string
+  JWT\_SECRET = strong random key
+  PORT = 5001 or your choice
+  ALLOWED\_ORIGINS = frontend domain(s)
 
-2. Build and start:
-```bash
 cd backend
 npm install --production
 npm start
-```
 
-### Frontend Deployment
+Frontend:
 
-1. Set up environment variables:
-```bash
-# Create .env.production
-REACT_APP_API_URL=https://your-api-domain.com/api
-```
+* Create .env.production with:
+  REACT\_APP\_API\_URL=[https://your-api-domain.com/api](https://your-api-domain.com/api)
 
-2. Build and deploy:
-```bash
+Build:
 cd client
 npm run build
-```
 
-3. Deploy the contents of the `build` directory to your web server
+Deploy the /build folder to your hosting service.
 
-## Security Features
+Security Measures
 
-- JWT-based authentication
-- Password hashing with bcrypt
-- Rate limiting
-- XSS protection
-- NoSQL injection protection
-- CORS configuration
-- HTTP security headers
+* Encrypted passwords using bcrypt
+* JWT-based authentication and authorization
+* Rate limiting to prevent abuse
+* Protection against XSS and NoSQL Injection
+* Configurable CORS policy
+* Secure HTTP headers via Helmet
 
-## API Documentation
+API Overview
 
-### Authentication Endpoints
+Auth:
+POST /api/auth/signup → Create account
+POST /api/auth/login → Log in
 
-- POST `/api/auth/signup`: Create a new user account
-- POST `/api/auth/login`: Log in to existing account
+Services:
+GET /api/services → List services
+POST /api/services → Add service (Admin)
+PUT /api/services/\:id → Update service (Admin)
+DELETE /api/services/\:id → Remove service (Admin)
 
-### Service Endpoints
+Service Requests:
+GET /api/service-requests → Get user's requests
+POST /api/service-requests → Create request
+PATCH /api/service-requests/\:id → Update request status
 
-- GET `/api/services`: Get all services
-- POST `/api/services`: Create a new service (Admin only)
-- PUT `/api/services/:id`: Update a service (Admin only)
-- DELETE `/api/services/:id`: Delete a service (Admin only)
+Admin Tools:
+GET /api/admin/stats → View system stats
+GET /api/admin/users/staff → List staff
+PATCH /api/admin/service-requests/\:id/assign → Assign staff
+PATCH /api/admin/service-requests/\:id/status → Change request status
 
-### Service Request Endpoints
+Contribution
 
-- GET `/api/service-requests`: Get user's service requests
-- POST `/api/service-requests`: Create a new service request
-- PATCH `/api/service-requests/:id`: Update request status
-
-### Admin Endpoints
-
-- GET `/api/admin/stats`: Get system statistics
-- GET `/api/admin/users/staff`: Get all staff members
-- PATCH `/api/admin/service-requests/:id/assign`: Assign staff to request
-- PATCH `/api/admin/service-requests/:id/status`: Update request status
-
-## Contributing
+If you’d like to improve CivicEase:
 
 1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+2. Create a feature branch
+3. Commit and push your changes
+4. Submit a pull request
 
-## License
+License
 
-This project is licensed under the MIT License - see the LICENSE file for details
+Licensed under the MIT License – feel free to modify and use.
+
